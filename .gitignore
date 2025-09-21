@@ -1,0 +1,22 @@
+# Arquivos Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*$py.class
+
+# Logs
+*.log
+server.log
+
+# Configs locais
+*.env
+*.ini
+
+# Arquivos temporários
+*.tmp
+*.swp
+*.swo
+
+# VS Code
+.vscode/
