@@ -9,13 +9,12 @@ Ele demonstra o uso de:
 
 
 ## Estrutura do Projeto
-projeto_fccpd/
-│
-├── client.py # Cliente TCP (interativo ou comando único)
-├── server.py # Servidor com threads + pool de processos
-├── tasks.py # Funções pesadas (primos, fatorial)
-├── .gitignore # Arquivos a serem ignorados no Git
-└── README.md # Este guia
+- 📁 **projeto_fccpd/**
+  - 📄 `client.py` - Cliente para conexão.
+  - 📄 `server.py` - Servidor principal.
+  - 📄 `tasks.py` - Funções pesadas.
+  - 📄 `.gitignore` - Arquivos ignorados pelo Git.
+  - 📄 `README.md` - Este guia.
 
 ## Como Rodar
 ### 1. Iniciar o servidor
