@@ -21,3 +21,38 @@ def factorial(n: int):
     for i in range(2, n + 1):
         r *= i
     return r
+
+# FIBONACCI
+def fibonacci(n: int):
+    n = int(n)
+    if n < 0:
+        raise ValueError("Fibonacci não definido para negativos")
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+
+# MÁXIMO DIVISOR COMUM
+def gcd(a: int, b: int):
+    a, b = int(a), int(b)
+    while b:
+        a, b = b, a % b
+    return a
+
+# POTÊNCIA MODULAR
+def modexp(base: int, exp: int, mod: int):
+    base, exp, mod = int(base), int(exp), int(mod)
+    if mod <= 0:
+        raise ValueError("Módulo deve ser positivo")
+    result = 1
+    base = base % mod
+    while exp > 0:
+        if exp % 2 == 1:
+            result = (result * base) % mod
+        exp //= 2
+        base = (base * base) % mod
+    return result

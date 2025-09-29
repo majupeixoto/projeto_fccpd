@@ -5,7 +5,7 @@ import concurrent.futures
 import argparse
 import os
 import time
-from tasks import compute_primes, factorial
+from tasks import compute_primes, factorial, fibonacci, gcd, modexp
 
 
 # Processo separado para logging
@@ -50,6 +50,24 @@ def handle_client(conn, addr, process_pool, log_queue, stats, stats_lock):
             elif cmd == 'STATS':
                 with stats_lock:
                     response = f"REQUESTS_PROCESSED {stats['count']}\n"
+
+            elif cmd == 'FIB' and len(parts) >= 2:
+                n = int(parts[1])
+                future = process_pool.submit(fibonacci, n)
+                fib = future.result()
+                response = f"FIB {n} = {fib}\n"
+
+            elif cmd == 'GCD' and len(parts) >= 3:
+                a, b = int(parts[1]), int(parts[2])
+                future = process_pool.submit(gcd, a, b)
+                result = future.result()
+                response = f"GCD({a}, {b}) = {result}\n"
+
+            elif cmd == 'MODEXP' and len(parts) >= 4:
+                base, exp, mod = int(parts[1]), int(parts[2]), int(parts[3])
+                future = process_pool.submit(modexp, base, exp, mod)
+                result = future.result()
+                response = f"MODEXP({base}^{exp} mod {mod}) = {result}\n"
 
             else:
                 response = "ERROR unknown command\n"
